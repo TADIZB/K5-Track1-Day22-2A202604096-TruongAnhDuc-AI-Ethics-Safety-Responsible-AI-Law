@@ -1,4 +1,4 @@
-# 3 · Case study 1 — <!-- Điền tên case -->
+# 3 · Case study 1 — Epic Sepsis Model bỏ sót phần lớn ca nhiễm khuẩn huyết tại Michigan Medicine
 
 > Brief Case theo [Bước 3a](../docs/04-brief-case.md), rồi Harm Map Worksheet theo [Bước 3b](../docs/05-harm-map.md). Cùng ngành với các case khác, khác sự kiện. Xem [ví dụ Amazon](../docs/02-example.md).
 
@@ -6,26 +6,26 @@
 
 | Mục | Nội dung |
 |---|---|
-| 1. Tổ chức / sản phẩm AI | <!-- Điền --> |
-| 2. Thời gian, địa điểm / bối cảnh | <!-- Điền --> |
-| 3. AI được dùng để làm gì | <!-- Điền --> |
-| 4. Vấn đề hoặc sự kiện đáng chú ý | <!-- Điền: đã xảy ra hay nguy cơ được phân tích --> |
-| 5. Số liệu có nguồn | <!-- Điền: <con số> <đo điều gì>, <phạm vi/thời gian> [số nguồn] --> |
-| 6. Nguồn | <!-- Điền: [1] Tên bài · đơn vị đăng · ngày đăng · đường dẫn --> |
-| 7. Phân biệt bằng chứng và nhận định | <!-- Điền: Đã xác nhận: … · Nhận định của tôi: … · Chưa có bằng chứng: … --> |
+| 1. Tổ chức / sản phẩm AI | Epic Systems · Epic Sepsis Model (ESM), model dự đoán nhiễm khuẩn huyết (sepsis) tích hợp sẵn trong hệ thống hồ sơ bệnh án điện tử Epic. Bên đánh giá độc lập: nhóm nghiên cứu Đại học Michigan (Michigan Medicine) |
+| 2. Thời gian, địa điểm / bối cảnh | Dữ liệu từ 06/12/2018 đến 20/10/2019 · Michigan Medicine, hệ thống y tế học thuật của Đại học Michigan, Ann Arbor, Mỹ · model được dùng trên bệnh nhân người lớn nhập viện; bài nghiên cứu công bố trên JAMA Internal Medicine ngày 21/06/2021 [1] |
+| 3. AI được dùng để làm gì | Tính điểm nguy cơ sepsis liên tục cho bệnh nhân nội trú từ dữ liệu trong bệnh án; điểm vượt ngưỡng (nghiên cứu dùng ngưỡng 6 trở lên) thì phát cảnh báo để bác sĩ, điều dưỡng đánh giá sớm [1] |
+| 4. Vấn đề hoặc sự kiện đáng chú ý | **Đã xảy ra (đo trong nghiên cứu):** khi đánh giá độc lập, model phân biệt ca sepsis kém hơn nhiều so với số Epic công bố; bỏ sót phần lớn bệnh nhân sepsis, đồng thời phát cảnh báo cho gần 1/5 số lượt nhập viện, đa số là cảnh báo sai. Model đang được dùng ở "hundreds of US hospitals" [1] |
+| 5. Số liệu có nguồn | 27 697 bệnh nhân với 38 455 lượt nhập viện được đưa vào nghiên cứu, 06/12/2018–20/10/2019 [1] <br> 2 552 lượt nhập viện (7%) có sepsis [1] <br> AUC của ESM ở mức lượt nhập viện: 0,63 (95% CI 0,62–0,64), trong khi tài liệu nội bộ của Epic báo AUC 0,76–0,83 [1] <br> Ở ngưỡng điểm từ 6: độ nhạy 33%, giá trị dự đoán dương (PPV) 12% [1] <br> ESM không nhận ra 1 709 bệnh nhân sepsis (67%) [1] <br> ESM phát cảnh báo cho 6 971 trên 38 455 lượt nhập viện (18%) [1] <br> ESM chỉ phát hiện 183 trên 2 552 bệnh nhân sepsis (7%) thuộc nhóm chưa được dùng kháng sinh kịp thời, tức là những ca model có thể giúp bác sĩ phát hiện sớm hơn [1] |
+| 6. Nguồn | [1] Wong A, Otles E, Donnelly JP, et al. "External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients" · JAMA Internal Medicine (bản toàn văn trên PubMed Central) · 21/06/2021 (đính chính 02/08/2021) · https://pmc.ncbi.nlm.nih.gov/articles/PMC8218233 · DOI: https://doi.org/10.1001/jamainternmed.2021.2626 |
+| 7. Phân biệt bằng chứng và nhận định | **Đã xác nhận** (nguồn [1]): trên dữ liệu Michigan Medicine, ESM có AUC 0,63, bỏ sót 67% bệnh nhân sepsis, phát cảnh báo cho 18% lượt nhập viện với PPV 12%; hiệu năng thấp hơn số Epic báo cáo; model được triển khai ở hàng trăm bệnh viện Mỹ. **Nhận định của tôi:** với PPV 12%, cứ khoảng 8 cảnh báo mới có 1 cảnh báo đúng, nên nếu nhân viên y tế quen bỏ qua cảnh báo thì họ cũng dễ bỏ qua đúng ca cần cứu; vấn đề lớn hơn là các bệnh viện đã triển khai dựa trên số liệu của nhà cung cấp mà không tự kiểm định. Đây là suy luận, nguồn không đo hành vi của nhân viên y tế. **Chưa có bằng chứng:** có bệnh nhân cụ thể nào bị tổn hại hoặc tử vong vì ESM bỏ sót hay không; kết quả ở Michigan có đúng với các bệnh viện khác không (nghiên cứu chỉ ở một trung tâm); Epic không công bố kiến trúc chi tiết của model. |
 
 ## Harm Map Worksheet
 
 | Trường | Phân tích của tôi |
 |---|---|
-| 1. High risk moment | <!-- Điền --> |
-| 2. Stakeholder bị ảnh hưởng | <!-- Điền --> |
-| 3. Failure mode | <!-- Điền: kiểu lỗi trong 8 kiểu + căn cứ --> |
-| 4. Layer bắt đầu lỗi | <!-- Điền: lớp + căn cứ, hoặc "Chưa đủ dữ liệu. Giả thuyết: …" --> |
-| 5. Harm xảy ra là gì? | <!-- Điền: tổn hại với từng bên; đã xảy ra hay nguy cơ --> |
-| 6. Harm lens | <!-- Điền --> |
-| 7. Severity | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 8. Scale | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 9. Probability | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 10. Frequency | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 11. Vì sao? | <!-- Điền: lý do cho các mức ở trường 7–10, dẫn về nguồn --> |
+| 1. High risk moment | Bệnh nhân nội trú đang bắt đầu sepsis nhưng bác sĩ chưa nhận ra, và ESM tính điểm dưới ngưỡng 6 nên **không phát cảnh báo**, đúng lúc việc dùng kháng sinh sớm có ý nghĩa nhất. Khoảnh khắc ngược lại: ESM phát cảnh báo sai cho bệnh nhân không bị sepsis, khiến điều dưỡng phải dừng việc khác để đánh giá |
+| 2. Stakeholder bị ảnh hưởng | Bệnh nhân nội trú bị sepsis (không dùng công cụ, nhưng chịu hại chính); bệnh nhân không bị sepsis nhưng bị cảnh báo sai; bác sĩ, điều dưỡng nhận cảnh báo; bệnh viện triển khai ESM (Michigan Medicine và hàng trăm bệnh viện khác); Epic Systems |
+| 3. Failure mode | **Tin AI quá mức (over reliance)**, ở cấp tổ chức. Căn cứ: [1] cho thấy model được triển khai ở "hundreds of US hospitals" trong khi hiệu năng khi kiểm định độc lập (AUC 0,63) thấp hơn nhiều so với số Epic báo cáo (0,76–0,83), tức các bệnh viện đã dựa vào số liệu của nhà cung cấp. Ghi chú: lỗi gốc là model dự đoán sai (bỏ sót 67%, PPV 12%), không khớp hẳn kiểu nào trong 8 kiểu; tôi chọn kiểu gần nhất có căn cứ |
+| 4. Layer bắt đầu lỗi | Chưa đủ dữ liệu. Giả thuyết: **Model và dữ liệu huấn luyện**, vì nguồn [1] cho thấy hiệu năng giảm mạnh khi model được đánh giá trên bệnh nhân của một bệnh viện khác và theo một định nghĩa sepsis khác với số liệu của Epic. Giả thuyết phụ: **Giao diện (UX)**, vì ngưỡng cảnh báo 6 làm cảnh báo hiện cho 18% lượt nhập viện với PPV 12%, tức đa số cảnh báo nhân viên thấy là sai. Epic không công bố kiến trúc model |
+| 5. Harm xảy ra là gì? | **Bệnh nhân sepsis:** model không cảnh báo cho 1 709 người (67%), **đã xảy ra** trong dữ liệu nghiên cứu [1]; việc họ bị chậm điều trị vì thế là **nguy cơ**, nguồn không xác nhận ai bị hại vì bác sĩ vẫn có thể tự phát hiện. **Bệnh nhân không sepsis:** nguy cơ bị làm thêm xét nghiệm hoặc điều trị không cần (nguồn không đo). **Bác sĩ, điều dưỡng:** nhận cảnh báo cho 6 971 lượt nhập viện với PPV 12% [1], tức đa số cảnh báo là sai (**đã xảy ra**); mệt mỏi vì cảnh báo là **nguy cơ**. **Bệnh viện:** nguy cơ đầu tư và dựa vào công cụ không hiệu quả như quảng cáo. **Epic:** nguy cơ mất uy tín, sau khi kết quả kiểm định độc lập kém hơn số họ báo cáo được công bố |
+| 6. Harm lens | Injury (nguy cơ tổn hại thể chất do chậm điều trị) · Misinformation (cảnh báo lâm sàng sai cho nhân viên y tế) |
+| 7. Severity | Cao: [1] ghi ESM "did not identify 1709 patients with sepsis (67%)", và model chỉ phát hiện 183 trên 2 552 bệnh nhân sepsis (7%) thuộc nhóm chưa được dùng kháng sinh kịp thời, tức model ít giúp được đúng nhóm cần nó nhất. Nguồn không đo tử vong hay tổn hại thực tế, nên tôi không chấm mức Nghiêm trọng |
+| 8. Scale | Trong nghiên cứu: 38 455 lượt nhập viện được chấm điểm, 2 552 có sepsis, 1 709 bệnh nhân sepsis bị bỏ sót, 6 971 lượt nhập viện có cảnh báo [1]. Ngoài Michigan: model dùng ở "hundreds of US hospitals" [1], nhưng nguồn không có số bệnh nhân toàn quốc |
+| 9. Probability | Với một bệnh nhân sepsis tại Michigan Medicine, khả năng ESM không cảnh báo là 67% (độ nhạy 33%); khả năng một cảnh báo là đúng chỉ 12% (PPV) [1]. Số này chỉ cho một bệnh viện, ở ngưỡng 6 |
+| 10. Frequency | 1 709 ca sepsis bị bỏ sót và 6 971 lượt nhập viện có cảnh báo trong khoảng 06/12/2018–20/10/2019, khoảng 10,5 tháng [1]. Tự tính: khoảng 160 ca bỏ sót và khoảng 660 lượt cảnh báo mỗi tháng (nguồn không ghi theo tháng) |
+| 11. Vì sao? | Trường 7–10 đều lấy từ bảng kết quả của [1], là nghiên cứu kiểm định độc lập trên dữ liệu thật. Severity chỉ ở mức Cao vì nguồn đo việc model không cảnh báo, không đo hậu quả lâm sàng (tử vong, biến chứng). Scale, Probability, Frequency chỉ đúng cho Michigan Medicine; muốn đánh giá cho cả hàng trăm bệnh viện đang dùng model thì còn thiếu số bệnh nhân và kết quả kiểm định ở các nơi đó |
