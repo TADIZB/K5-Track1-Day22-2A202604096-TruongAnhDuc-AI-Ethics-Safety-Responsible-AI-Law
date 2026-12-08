@@ -90,7 +90,7 @@ Giờ tính từ lúc bắt đầu thực hành; trên lịch của slide (trang
 
 - Họ và tên: Trương Anh Đức
 - Mã học viên: 2A202604096
-- Lớp: 
+- Lớp: Track 1
 - Ngành đã chọn: Y tế / symptom checker / health assistant
 
 | Mục | File |
